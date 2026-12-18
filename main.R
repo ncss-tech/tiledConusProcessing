@@ -37,8 +37,11 @@
 #  * 43 minutes for 6 hz level properties (SDA)
 #
 
-# 2025-12-17
+# 2026-12-15:
 #
+# updates:
+#  * new NA handling when working with UInt32 grids and current terra
+#  * re-made tile grid A with FY27 fSSURGO
 #
 
 
@@ -60,7 +63,7 @@ system.time(
 ## collect unique map unit keys
 # only need to do this once per FY / source grid
 #
-# GFE fSSURGO 30m: 2.7 minutes
+# GFE fSSURGO 30m: 2-4 minutes
 source('prepare-unique-mukey.R')
 
 
@@ -76,9 +79,9 @@ source('prepare-LUT.R')
 ## process tiles, create thematic grid tiles
 # variables stored in config.R
 # 
-# 2026-02-13
-# terra terra_1.8-97
-# GFE fSSURGO 30m: 13 minutes !!!  (6 properties)
+# 2026-12-16
+# terra terra_1.9-65
+# GFE fSSURGO 30m: 13-15 minutes !!!  (6 properties)
 system.time(
   source('process-tiles.R')
 )
@@ -91,13 +94,10 @@ system.time(
 # 2026-02-13
 # fSSURGO 30m:        19.5 minutes (6 properties)
 
+# 2026-12-16
+# fSSURGO 30m:        10 minutes (6 properties)
 
 
-# gSSURGO 30m:        10 minutes (1 property)
-# gNATSGO 30m:        36 minutes (6 properties)
-# STATSGO 300m:       32 seconds (6 properties)
-#
-# gSSURGO (SoilWeb):  10 minutes (6 properties)
 #
 # variables stored in config.R
 system.time(
@@ -105,6 +105,8 @@ system.time(
 )
 
 
+## cleanup
+unlink('processed-tiles', recursive = TRUE)
 
 
 

@@ -7,11 +7,26 @@ library(progress)
 
 ## TODO: think about other tiling systems
 
+## TODO: there must be a better way to encode NODATA
+##       so that crop() picks up on it correctly
+
 
 ## ~ 15 minutes
 
-# mukey grid
-mu <- rast('E:/gis_data/mukey-grids/gNATSGO-mukey.tif')
+source('config.R')
+
+# current grid system
+mu <- rast(grid.system)
+
+# grid specs
+# check type
+# check NODATA
+gdal_utils('info', source = grid.system)
+
+# 2026-12-15
+# when cropping UInt32, the default value for NODATA
+.nodata <- 4294967295
+
 
 # bbox
 bb <- st_as_sfc(st_bbox(mu))
@@ -30,7 +45,12 @@ g$id <- 1:nrow(g)
 # plot(mu, maxcell = 1e4)
 # plot(bb, add = TRUE)
 # plot(st_geometry(g), add = TRUE, border = 2)
+# 
 # plot(g['id'])
+
+# plot(mu, maxcel = 1e4, ext = g[50, ])
+
+
 
 # iterate over tile grid, test for all NA
 # remove those tiles
@@ -43,7 +63,7 @@ for (i in 1:n) {
   x <- crop(mu, g[i, ])
   
   # test for all NA
-  if (all(is.na(values(x)))) {
+  if (all(values(x) == .nodata)) {
     nd.idx[i] <- TRUE
   } else {
     nd.idx[i] <- FALSE
@@ -52,9 +72,10 @@ for (i in 1:n) {
 }
 pb$terminate()
 
-# indices of tiles to remove
+# indices of tiles to remove (all NA)
 idx <- which(unlist(nd.idx))
 g.new <- g[-idx, ]
+
 
 # updated grid cell ID
 # starts from top-left corner

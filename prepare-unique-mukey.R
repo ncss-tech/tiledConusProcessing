@@ -32,7 +32,7 @@ g.files <- list.files(path = 'temporary-mukey-tiles', pattern = '\\.tif$', full.
 # plan(multicore) # linux
 plan(multisession) # windows
 
-# GFE fSSURGO 30m: 2.7 minutes
+# GFE fSSURGO 30m: 3.7 minutes
 system.time(
   x <- future_map(.tileIndex, .f = getUniqueValues, files = g.files, .progress = TRUE)  
 )
@@ -47,7 +47,12 @@ x <- rbindlist(x)
 x <- unique(x)
 
 # FY26 fSSURGO: 322752
+# FY27 fSSURGO: 324629
 nrow(x)
+
+
+## just in case something is wrong with grid/tiles and record count much lower than it should be
+stopifnot(nrow(x) > 320000)
 
 ## save for later
 x <- as.data.frame(x)

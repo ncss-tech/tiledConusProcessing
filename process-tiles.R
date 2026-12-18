@@ -4,6 +4,9 @@
 
 
 ## TODO: careful with NA handling
+## TODO: check for failed SDA requests
+## TODO: test with local SSURGO sqlite
+
 
 
 # library(DBI)

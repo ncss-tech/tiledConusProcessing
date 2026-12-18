@@ -18,9 +18,9 @@ idx <- makeChunks(m$mukey, size = 1000)
 m <- split(m$mukey, idx)
 
 # ok
-str(m, 1)
+# str(m, 1)
 
-# 323 chunks
+# 325 chunks
 length(m)
 
 # ok
@@ -31,7 +31,7 @@ length(m)
 # plan(multicore) # linux
 plan(multisession) # windows
 
-# GFE fSSURGO 30m: 95 seconds (parallel) | 17 minutes (serial)
+# GFE fSSURGO 30m: 21 seconds (parallel) | 17 minutes (serial)
 system.time(
   z <- future_map(
     m, 
@@ -49,7 +49,6 @@ plan(sequential)
 
 
 # process errors:
-
 table(sapply(z, class))
 
 
